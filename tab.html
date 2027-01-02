@@ -32,6 +32,7 @@ header img{border-radius:50%}
 th{background:#3a1450;color:#ffab00}td{border-bottom:1px solid #43204f}.amt{color:#ffd54a}
 button{background:linear-gradient(145deg,#ff6aa8,#ff007f 48%,#c2005f)}
 .foot{gap:.65rem;padding:0 5px 5px 0}
+@media (orientation:portrait){html{overflow:hidden}body.run{position:fixed;left:100vw;top:0;width:100vh;width:100dvh;height:100vw;transform-origin:0 0;transform:rotate(90deg)}}
 </style></head><body>
 <div id="setup"><img src="index-192.png" alt=""><p>मालिक का PIN डालो (सिर्फ़ एक बार)</p><input id="pin" type="password" inputmode="numeric" autocomplete="off"><button id="go">चालू करो</button><div id="er"></div></div>
 <header><img src="index-192.png" alt=""><h1><img class="nm" src="name.svg" alt="BLACKERS"><em>UNISEX HAIR STUDIO</em></h1><span id="day"></span><span id="st">रुको...</span></header>
@@ -47,13 +48,13 @@ var LIST=[],queue=[],printing=false,busy=false;
 function $(i){return document.getElementById(i);}
 function get(k){try{return localStorage.getItem(k)||'';}catch(e){return '';}}
 function put(k,v){try{localStorage.setItem(k,v);}catch(e){}}
-function fit(){document.documentElement.style.fontSize=Math.min(innerWidth/80,innerHeight/42)+'px';}
+function fit(){document.documentElement.style.fontSize=Math.min(Math.max(innerWidth,innerHeight)/80,Math.min(innerWidth,innerHeight)/42)+'px';}
 addEventListener('resize',fit);fit();
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function rs(n){return '₹'+Number(n||0).toLocaleString('en-IN');}
 function call(q){return fetch(API,{method:'POST',body:JSON.stringify(q),headers:{'Content-Type':'text/plain;charset=utf-8'},credentials:'omit'}).then(function(r){return r.json();});}
 function status(t,c){$('st').textContent='● '+t;$('st').style.color=c;}
-function setupView(on,msg){$('setup').style.display=on?'block':'none';['header','.boxes','.list','.foot'].forEach(function(s){document.querySelector(s).style.display=on?'none':'';});$('er').textContent=msg||'';}
+function setupView(on,msg){document.body.classList.toggle('run',!on);$('setup').style.display=on?'block':'none';['header','.boxes','.list','.foot'].forEach(function(s){document.querySelector(s).style.display=on?'none':'';});$('er').textContent=msg||'';}
 /* slip: plain English letters only, 32 per line */
 function plain(s){return String(s||'').replace(/[^\x20-\x7e]/g,'').trim();}
 function mid(s){return ' '.repeat(Math.max(0,(32-s.length)>>1))+s;}
